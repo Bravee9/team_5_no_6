@@ -9,13 +9,22 @@ function db(): PDO
         return $connection;
     }
 
-    // Defaults work out of the box with local XAMPP/MySQL and can be overridden via Docker/env vars.
+    // Defaults work out of the box with local XAMPP/MySQL and support both DB_USER/DB_USERNAME & DB_PASS/DB_PASSWORD.
+    $dbUser = getenv('DB_USER');
+    if ($dbUser === false || $dbUser === '') {
+        $dbUser = getenv('DB_USERNAME');
+    }
+    $dbPass = getenv('DB_PASS');
+    if ($dbPass === false) {
+        $dbPass = getenv('DB_PASSWORD');
+    }
+
     $config = [
         'host' => getenv('DB_HOST') ?: '127.0.0.1',
         'port' => (int) (getenv('DB_PORT') ?: 3306),
         'name' => getenv('DB_NAME') ?: 'team_5_no_6',
-        'username' => getenv('DB_USER') ?: 'root',
-        'password' => getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '',
+        'username' => ($dbUser !== false && $dbUser !== '') ? $dbUser : 'root',
+        'password' => $dbPass !== false ? (string) $dbPass : '',
     ];
     $dsn = sprintf(
         'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
