@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: team5_no6_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: team_5_no_6
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - mysql_data:/var/lib/mysql
+
+  api:
+    build:
+      context: ./docker/php
+      args:
+        PHP_VERSION: "8.6.0"
+    container_name: team5_no6_api
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: team_5_no_6
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./final-api:/var/www/final-api
+
+  frontend:
+    image: node:26.14.0-alpine
+    container_name: team5_no6_frontend
+    working_dir: /app
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./final-frontend:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+
+volumes:
+  mysql_data:

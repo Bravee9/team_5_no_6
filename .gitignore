@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+final-frontend/node_modules/
+final-frontend/dist/
+
+# Local environment & logs
+.env
+*.log
+final-api/batch/log/*.log
+
+# Uploaded user/product images (keep directory & security config)
+final-api/web/avatar/*
+!final-api/web/avatar/.gitkeep
+!final-api/web/avatar/.htaccess
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
