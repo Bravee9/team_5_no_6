@@ -12,6 +12,8 @@
 --   newuser@example.com/ admin123   (User, unactivated: status = 0)
 -- ============================================================================
 
+SET NAMES utf8mb4;
+
 USE `team_5_no_6`;
 
 SET FOREIGN_KEY_CHECKS = 0;

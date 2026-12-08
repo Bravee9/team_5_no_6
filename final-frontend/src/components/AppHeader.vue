@@ -74,6 +74,7 @@ onBeforeUnmount(() => {
       </router-link>
 
       <nav class="header-nav" aria-label="Điều hướng chính">
+        <router-link to="/shop" class="nav-link">Mua hàng</router-link>
         <template v-if="authState.role === 'admin'">
           <router-link to="/admin" class="nav-link" exact-active-class="router-link-active">
             Trang chủ Admin
@@ -85,7 +86,7 @@ onBeforeUnmount(() => {
           <router-link to="/user" class="nav-link" exact-active-class="router-link-active">
             Trang chủ User
           </router-link>
-          <!-- Role C adds Shop/Cart/Orders links here when merging -->
+          <!-- Role C adds Cart/Orders links at later checkpoints -->
         </template>
       </nav>
 
