@@ -23,7 +23,7 @@
         <div class="menu-group">
           <h4>Mua hàng &amp; Đơn hàng — Vai trò C (Hưng)</h4>
           <ul class="menu-list">
-            <li><span class="menu-upcoming">No15. Mua hàng &gt; Tìm kiếm sản phẩm (T2 — chờ nhánh C)</span></li>
+            <li><router-link to="/shop">No15. Mua hàng &gt; Tìm kiếm sản phẩm</router-link></li>
             <li><span class="menu-upcoming">No16. Giỏ hàng (Mốc T4)</span></li>
             <li><span class="menu-upcoming">No17. Đặt hàng (Mốc T4)</span></li>
             <li><span class="menu-upcoming">No18. Đơn hàng của tôi (Mốc T5)</span></li>
